@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mamin vodič · prezentacija</title>
 <link rel="icon" href="assets/brend/znak.svg">
-<link rel="stylesheet" href="styles.css?v=20261220j">
+<link rel="stylesheet" href="styles.css?v=20261220m">
 </head>
 <body>
 
@@ -72,21 +72,93 @@
   </aside>
 </section>
 
-<!-- 4 · KAKO SMO RADILI -->
-<section class="slide" id="s-proces" data-naslov="Kako smo radili">
-  <span class="eyebrow a">Kako smo radili</span>
-  <h2 class="a">Prvo smo <span class="accent">pitali mame.</span></h2>
-  <div class="proces-red">
-    <div class="pk a"><strong>212</strong><span>pitanja roditelja prikupljeno</span></div>
-    <div class="pk a"><strong>17</strong><span>aplikacija i AI servisa analizirano</span></div>
-    <div class="pk a"><strong>7</strong><span>ciklusa istraživanja</span></div>
-    <div class="pk istaknut a"><strong>8 od 10</strong><span>anketiranih mama bi koristilo aplikaciju</span></div>
-    <div class="pk a"><strong>3 meseca</strong><span>testiranja demoa sa mamama</span></div>
+<!-- 4 · KAKO SMO RADILI: 6 koraka na klik, svaki sa svojom scenom -->
+<section class="slide" id="s-proces" data-naslov="Kako smo radili" data-koraka="6">
+  <div class="pr-glava">
+    <span class="eyebrow a">Kako smo radili</span>
+    <h2 class="a">Prvo smo <span class="accent">pitali mame.</span></h2>
+  </div>
+  <ol class="pr-tok">
+    <li data-k="1"><i><svg class="ik" data-ik="message-circle"></svg></i><div><b>Slušali smo naše Viber grupe</b><span>Pitanja koja mame postavljaju svaki dan</span></div></li>
+    <li data-k="2"><i><svg class="ik" data-ik="search"></svg></i><div><b>Analizirali smo tržište</b><span>17 aplikacija i AI servisa</span></div></li>
+    <li data-k="3"><i><svg class="ik" data-ik="clipboard-list"></svg></i><div><b>Anketirali smo mame</b><span>30 predloga šta bi volele na jednom mestu</span></div></li>
+    <li data-k="4"><i><svg class="ik" data-ik="smartphone"></svg></i><div><b>Napravili smo demo</b><span>Prva verzija aplikacije</span></div></li>
+    <li data-k="5"><i><svg class="ik" data-ik="users"></svg></i><div><b>Pustili smo demo mamama</b><span>Testerke su ostavile komentare</span></div></li>
+    <li data-k="6" class="pr-kraj"><i><svg class="ik" data-ik="heart"></svg></i><div><b>Testiramo zajedno sa mamama</b><span>I nastavljamo u tom smeru</span></div></li>
+  </ol>
+
+  <div class="pr-scene">
+    <!-- 0: pre prvog klika, fotografije škole -->
+    <div class="pr-scena" data-k="0">
+      <div class="pr-kolaz">
+        <img class="k1" src="assets/foto/sala-puna.webp" alt="Puna sala na panelu škole">
+        <img class="k2" src="assets/foto/radionica-nega.webp" alt="Radionica nege bebe">
+        <img class="k3" src="assets/foto/mama-beba.webp" alt="Mama sa bebom">
+      </div>
+    </div>
+    <!-- 1: Viber grupe -->
+    <div class="pr-scena pr-viber" data-k="1">
+      <img class="pr-pozadina" src="assets/foto/panel-publika.webp" alt="">
+      <div class="pr-chat">
+        <div class="pr-chat-glava"><i><svg class="ik" data-ik="users"></svg></i><div><b>Pitanja koja mame postavljaju</b><span>primeri</span></div></div>
+        <p class="m l">Kako znati da li beba tokom dojenja dobija dovoljno mleka?</p>
+        <p class="m d">Zašto beba ima kolike i kako da joj olakšam?</p>
+        <p class="m l">Kada tačno uvesti čvrstu hranu, sa 4 ili sa 6 meseci?</p>
+        <p class="m d">Kada bebi niču prvi zubići i kojim redosledom?</p>
+        <p class="m l">Da li sme da se odloži redovni kalendar vakcinacije?</p>
+        <p class="m d">Kako se izboriti sa strahom od porođaja pred termin?</p>
+      </div>
+    </div>
+    <!-- 2: tržište -->
+    <div class="pr-scena pr-trziste" data-k="2">
+      <div class="pr-veliko"><strong>17</strong><span>aplikacija i AI servisa smo analizirali</span></div>
+      <div class="pr-ikone">
+        <img src="assets/aplikacije/pregnancy-plus.jpg" alt="Pregnancy+"><img src="assets/aplikacije/what-to-expect.jpg" alt="What to Expect"><img src="assets/aplikacije/babycenter.jpg" alt="BabyCenter"><img src="assets/aplikacije/huckleberry.jpg" alt="Huckleberry"><img src="assets/aplikacije/wonder-weeks.jpg" alt="Wonder Weeks">
+        <img src="assets/aplikacije/solid-starts.jpg" alt="Solid Starts"><img src="assets/aplikacije/kinedu.jpg" alt="Kinedu"><img src="assets/aplikacije/babysparks.jpg" alt="BabySparks"><img src="assets/aplikacije/peanut.jpg" alt="Peanut"><img src="assets/aplikacije/bebbo.jpg" alt="Bebbo">
+      </div>
+      <div class="pr-cipovi"><span>Joy</span><span>Avocado Health</span><span>Good Inside</span><span>Summer Health</span><span>Blueberry Pediatrics</span><span>DadGPT</span></div>
+    </div>
+    <!-- 3: anketa -->
+    <div class="pr-scena pr-anketa" data-k="3">
+      <img class="pr-anketa-foto" src="assets/foto/radionica-bodi.webp" alt="Radionica škole">
+      <div class="pr-forma">
+        <span class="pr-forma-tag"><svg class="ik" data-ik="clipboard-list"></svg> Anketa za mame</span>
+        <h3>Šta biste volele da imate na jednom mestu?</h3>
+        <ul><li><i></i><em style="width:78%"></em></li><li><i></i><em style="width:62%"></em></li><li><i></i><em style="width:85%"></em></li><li><i></i><em style="width:54%"></em></li><li><i></i><em style="width:70%"></em></li></ul>
+      </div>
+      <div class="pr-broj30"><strong data-broj-k="30">30</strong><span>predloga od mama</span></div>
+    </div>
+    <!-- 4: demo -->
+    <div class="pr-scena pr-demo" data-k="4">
+      <div class="iphone"><video src="assets/ekrani/video/danas.mp4" poster="assets/ekrani/danas.jpg" muted loop playsinline preload="metadata" aria-label="Video: demo aplikacije"></video></div>
+      <div class="pr-demo-tekst"><span class="eyebrow">Prvi demo</span><p>Danas, Prati, Pitaj, Otkrij i Zajednica, sa primerom bebe Luke.</p></div>
+    </div>
+    <!-- 5: admin panel, zamagljeni mejlovi testerki -->
+    <div class="pr-scena pr-admin" data-k="5">
+      <div class="pr-prozor">
+        <div class="pr-prozor-traka"><i></i><i></i><i></i><span>Mamin vodič · administracija</span></div>
+        <div class="pr-prozor-telo">
+          <nav><b>Demo</b><span class="da">Testerke</span><span>Komentari</span><span>Podešavanja</span></nav>
+          <div class="pr-tabela">
+            <div class="pr-red pr-zaglavlje"><span>Testerka</span><span>Pogledala demo</span><span>Komentar</span></div>
+            <div class="pr-lista"><div class="pr-traka"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 6: nastavljamo sa mamama -->
+    <div class="pr-scena pr-nastavak" data-k="6">
+      <img src="assets/foto/panel-trudnice.webp" alt="Mame na panelu škole">
+      <p>Aplikaciju gradimo <b>zajedno sa mamama.</b></p>
+    </div>
   </div>
   <aside class="notes">
-    <p>Pre prve linije koda: skupili smo 212 stvarnih pitanja roditelja, analizirali 11 aplikacija i 6 AI servisa i prošli kroz sedam ciklusa istraživanja.</p>
-    <p>U anketi naše zajednice 8 od 10 mama reklo je da bi koristilo aplikaciju. Tri meseca su mame iz zajednice isprobavale demo, a mi smo dorađivali. Mnoge od vas su u tome učestvovale. Hvala vam.</p>
-    <p>Veličina uzorka ankete nije zapisana u materijalima: reci je samo ako je znaš tačno.</p>
+    <p><b>Klik 1:</b> slušali smo naše Viber grupe: o čemu mame pričaju, šta pitaju, šta ih brine. (Pitanja na ekranu su primeri iz naše baze od 212 pitanja roditelja.)</p>
+    <p><b>Klik 2:</b> analizirali smo tržište: 11 aplikacija i 6 AI servisa. Niko još nije spojio tri stvari: pamćenje konkretnog deteta, stručno proveren sadržaj i naš lokalni kontekst.</p>
+    <p><b>Klik 3:</b> anketirali smo mame šta bi volele da imaju na jednom mestu. Skupili smo 30 predloga.</p>
+    <p><b>Klik 4:</b> od toga smo napravili prvi demo.</p>
+    <p><b>Klik 5:</b> pustili smo demo mamama. Ovde reci koliko testerki je pogledalo aplikaciju i ostavilo komentare. Mejlovi na ekranu su namerno zamagljeni.</p>
+    <p><b>Klik 6:</b> demo smo testirali direktno sa mamama i nastavljamo u tom smeru. Mnoge od vas su u tome učestvovale. Hvala vam.</p>
   </aside>
 </section>
 
@@ -414,7 +486,7 @@
   </div>
 </div>
 
-<script src="ikone.js?v=20261220j"></script>
-<script src="app.js?v=20261220j"></script>
+<script src="ikone.js?v=20261220m"></script>
+<script src="app.js?v=20261220m"></script>
 </body>
 </html>

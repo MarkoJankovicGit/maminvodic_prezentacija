@@ -63,6 +63,21 @@
     return `<div class="uv-app" style="left:${x}px;top:${y}px;--r:${r}deg;--dx:${960 - x}px;--dy:${560 - y}px;--j:${j};--k:${(j * 7) % 20}"><div class="uv-in"><img src="assets/aplikacije/${f}.jpg" alt=""><span>${n}</span></div></div>`;
   }).join('');
 
+  // ---------- admin panel (slajd Kako smo radili): izmišljeni redovi, namerno zamagljeni ----------
+  const traka = $('.pr-traka');
+  if (traka) {
+    const imena = ['jelena','milica','ana','marija','jovana','ivana','tamara','sanja','katarina','nevena','dragana','teodora','sara','mina','aleksandra','nina','maja','bojana','tijana','vesna'];
+    const dom = ['gmail.com','yahoo.com','hotmail.com','outlook.com','icloud.com'];
+    let x = 7; const sl = () => (x = (x * 9301 + 49297) % 233280) / 233280; // stalni „slučajni“ niz
+    const red = j => {
+      const ime = imena[Math.floor(sl() * imena.length)], br = Math.floor(sl() * 90 + 10);
+      const kom = sl() > .25;
+      return `<div class="pr-red"><span><i>${ime[0].toUpperCase()}</i><em>${ime}.${br}@${dom[Math.floor(sl() * dom.length)]}</em></span><span class="ok">${ik('check')}</span><span>${kom ? ik('message-square-heart') : ''}</span></div>`;
+    };
+    const redovi = Array.from({ length: 80 }, (_, j) => red(j)).join('');
+    traka.innerHTML = redovi + redovi; // dva puta, da prelistavanje ide bez prekida
+  }
+
   ikone();
 
   // ---------- brojanje (samo za velike brojke na slajdu) ----------
@@ -103,9 +118,10 @@
     stage.dataset.smer = oba ? (n > bio ? 'dole' : 'gore') : '';
     if (bio !== n) slajdovi[n].dataset.faza = n < bio ? koraka(slajdovi[n]) : 0;
     slajdovi.forEach((s, i) => s.classList.toggle('active', i === n));
+    primeniFazu(slajdovi[n]);
     // video u telefonu: svira samo na aktivnom slajdu, uvek od početka
     $$('video', stage).forEach(v => { if (!slajdovi[n].contains(v)) v.pause(); });
-    if (!smanjenoKretanje && !document.body.classList.contains('pregled')) $$('video', slajdovi[n]).forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
+    if (!smanjenoKretanje && !document.body.classList.contains('pregled')) $$('video', slajdovi[n]).filter(v => !v.closest('.pr-scena')).forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
     if (bio !== n || !slajdovi[n].dataset.videno) { brojanje(slajdovi[n]); slajdovi[n].dataset.videno = 1; }
     $('#k-broj').textContent = `${n + 1} / ${slajdovi.length}`;
     $('#napredak').style.width = `${(n / (slajdovi.length - 1)) * 100}%`;
@@ -117,8 +133,28 @@
     if (posalji) posaljiDrugom({ tip: 'slajd', n });
   }
   // slajd sa data-koraka ima korake unutar sebe (uvertira: klik skuplja aplikacije u logo)
+  function primeniFazu(s) {
+    const f = +(s.dataset.faza || 0);
+    $$('[data-k]', s).forEach(el => {
+      const k = +el.dataset.k;
+      el.classList.toggle('vidi', k <= f);
+      el.classList.toggle('sada', k === f);
+    });
+    // veliki broj u sceni broji kad se scena pojavi
+    $$('.sada [data-broj-k]', s).forEach(el => {
+      const cilj = +el.dataset.brojK;
+      if (smanjenoKretanje || PREZENTER) { el.textContent = cilj; return; }
+      const t0 = performance.now();
+      const korak = t => { const p = Math.min(1, (t - t0) / 1300); el.textContent = Math.round(cilj * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(korak); };
+      requestAnimationFrame(korak);
+    });
+    $$('.pr-scena video', s).forEach(v => {
+      if (v.closest('.sada') && s.classList.contains('active') && !smanjenoKretanje) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+    });
+  }
   function postaviKorak(s, f) {
     s.dataset.faza = f;
+    primeniFazu(s);
     if (posaljiKorak) posaljiDrugom({ tip: 'korak', n: tren, f });
     osveziPrezentera();
   }
@@ -184,7 +220,7 @@
     if (!PREZENTER) return;
     const s = slajdovi[tren], sl = slajdovi[tren + 1];
     $('#p-naslov').textContent = `${tren + 1} / ${slajdovi.length} · ${s.dataset.naslov}`;
-    $('#p-sledeci').textContent = faza(s) < koraka(s) ? (s.id === 's-uvertira' && faza(s) === 0 ? 'Klik: iskaču aplikacije' : 'Klik: aplikacije se skupljaju u logo') : sl ? sl.dataset.naslov : 'Kraj prezentacije';
+    $('#p-sledeci').textContent = faza(s) < koraka(s) ? (s.id === 's-uvertira' ? (faza(s) === 0 ? 'Klik: iskaču aplikacije' : 'Klik: aplikacije se skupljaju u logo') : `Klik: korak ${faza(s) + 1} od ${koraka(s)}`) : sl ? sl.dataset.naslov : 'Kraj prezentacije';
     $('#p-beleske').innerHTML = $('.notes', s)?.innerHTML || '<p>Nema beležaka.</p>';
   }
   if (PREZENTER) {
