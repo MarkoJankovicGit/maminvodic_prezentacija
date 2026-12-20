@@ -758,3 +758,14 @@ body.pregled .pr-scena[data-k="0"]{opacity:1;transform:none}
 /* odeljci: duža lista u dve kolone */
 .buleti.dve{display:grid;grid-template-columns:auto auto;column-gap:56px;justify-content:start}
 .verifikovano{position:static;margin-top:40px}
+/* Hvala: veliki QR da se skenira iz publike */
+#s-hvala{flex-direction:row;justify-content:space-between;align-items:center;text-align:left;padding:0 130px}
+.hvala-levo{position:relative}
+#s-hvala .hvala-levo h1{margin-top:44px;font-size:150px}
+.hvala-kontakti{display:grid;gap:20px;margin-top:56px}
+.hvala-kontakti span{display:flex;gap:16px;align-items:center;font-size:36px;color:#fff}
+.hvala-kontakti .ik{width:36px;height:36px;color:var(--a400)}
+.hvala-qr-veliki{position:relative;background:#fff;border-radius:44px;padding:36px 36px 26px;box-shadow:0 40px 100px rgba(5,10,30,.45);text-align:center}
+.hvala-qr-veliki img{display:block;width:760px;height:760px;image-rendering:pixelated}
+.hvala-qr-veliki p{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px 0 0;font-family:var(--font-h);font-weight:800;font-size:34px;color:var(--p900)}
+.hvala-qr-veliki .ik{width:34px;height:34px;color:var(--a600)}
