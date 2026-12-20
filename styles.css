@@ -769,3 +769,8 @@ body.pregled .pr-scena[data-k="0"]{opacity:1;transform:none}
 .hvala-qr-veliki img{display:block;width:760px;height:760px;image-rendering:pixelated}
 .hvala-qr-veliki p{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px 0 0;font-family:var(--font-h);font-weight:800;font-size:34px;color:var(--p900)}
 .hvala-qr-veliki .ik{width:34px;height:34px;color:var(--a600)}
+/* Partneri: tri jednostavne kartice */
+.partner-mreza{grid-template-columns:1fr 1fr 1.15fr;gap:28px}
+#s-partneri .buleti.mali li{font-size:30px}
+#s-partneri .pblok h3{font-size:36px}
+.pblok.cilj em{font-style:normal;font-family:var(--font-h);font-weight:700;font-size:24px;color:var(--a400);margin-top:14px}
