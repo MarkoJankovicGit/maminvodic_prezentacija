@@ -105,9 +105,9 @@
     if (!navigator.onLine) return;
     if (silom || !iframe.getAttribute('src')) iframe.src = iframe.dataset.src + (silom ? '?v=' + Date.now() : '');
   }
-  $('#demo-osvezi').addEventListener('click', () => ucitajDemo(true));
+  $('#demo-osvezi')?.addEventListener('click', () => ucitajDemo(true));
   addEventListener('online', () => { if (slajdovi[tren].id === 's-demo') ucitajDemo(true); });
-  addEventListener('offline', () => $('#demo-tel').classList.add('bez-mreze'));
+  addEventListener('offline', () => $('#demo-tel')?.classList.add('bez-mreze'));
 
   // ---------- navigacija ----------
   function idi(n, posalji = true) {
@@ -128,7 +128,7 @@
     history.replaceState(null, '', `${location.search}#${n + 1}`);
     // demo se učitava slajd ranije, da bude spreman
     const idDemo = slajdovi.findIndex(s => s.id === 's-demo');
-    if (n >= idDemo - 1 && n <= idDemo) ucitajDemo(false);
+    if (idDemo >= 0 && n >= idDemo - 1 && n <= idDemo) ucitajDemo(false);
     osveziPrezentera();
     if (posalji) posaljiDrugom({ tip: 'slajd', n });
   }
